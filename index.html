@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charalampos Moutsios — DevOps Engineer</title>
+  <meta name="description" content="Charalampos Moutsios, DevOps Engineer in Stockholm. CI/CD, Ansible, Jenkins, VMware ESXi and server infrastructure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1620;
+      --surface: #112231;
+      --line: #1E3447;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --accent: #5EEAD4;
+      --accent-dark: #0F766E;
+      --radius: 14px;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 22, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: "JetBrains Mono", monospace; font-weight: 500; color: var(--accent); }
+    .logo span { color: var(--muted); }
+    .nav ul { display: flex; gap: 28px; list-style: none; font-size: 14px; color: var(--muted); }
+    .nav ul a:hover { color: var(--text); }
+
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .lang-btn {
+      font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 500;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--line); border-radius: 8px;
+      padding: 8px 12px; min-height: 40px; cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lang-btn b { color: var(--accent); font-weight: 500; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 80px; }
+    .hero .container { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+    .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--accent); margin-bottom: 16px; }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { font-size: 18px; color: var(--muted); max-width: 560px; margin-bottom: 32px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px;
+      font-weight: 600; font-size: 15px;
+      border: 1px solid var(--line);
+      transition: transform .15s, background .15s, border-color .15s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #062420; border-color: var(--accent); }
+    .btn-primary:hover { background: #99F6E4; }
+
+    .terminal {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+    }
+    .terminal-bar { display: flex; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .terminal-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+    .terminal-body { padding: 20px; font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.9; }
+    .terminal-body .p { color: var(--accent); }
+    .terminal-body .ok { color: #86EFAC; }
+    .terminal-body .dim { color: var(--muted); }
+    .photo-row { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-top: 1px solid var(--line); }
+    .photo-row img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+    .photo-row strong { display: block; font-size: 15px; }
+    .photo-row small { color: var(--muted); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 80px 0; }
+    section + section { border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 40px; }
+    .section-head .mono { color: var(--accent); font-size: 14px; }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: 34px; letter-spacing: -.5px; margin-top: 6px; }
+
+    .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+    .about p { color: var(--muted); font-size: 17px; margin-bottom: 16px; }
+    .about p strong { color: var(--text); font-weight: 600; }
+    .facts { display: grid; gap: 12px; align-content: start; }
+    .fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .fact b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 22px; color: var(--accent); }
+    .fact span { font-size: 14px; color: var(--muted); }
+
+    /* Skills */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent-dark); transform: translateY(-3px); }
+    .card svg { width: 28px; height: 28px; stroke: var(--accent); margin-bottom: 14px; }
+    .card h3 { font-family: "Space Grotesk", sans-serif; font-size: 18px; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+    .tags li {
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(94, 234, 212, .08); color: #CCFBF1;
+    }
+
+    /* Experience */
+    .timeline { display: grid; gap: 20px; }
+    .job { display: grid; grid-template-columns: 200px 1fr; gap: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .job .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+    .job h3 { font-family: "Space Grotesk", sans-serif; font-size: 20px; }
+    .job .org { color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+    .job ul { list-style: none; display: grid; gap: 8px; color: var(--muted); }
+    .job li { padding-left: 20px; position: relative; }
+    .job li::before { content: "›"; position: absolute; left: 4px; color: var(--accent); }
+
+    /* Project pipeline */
+    .project { background: linear-gradient(180deg, var(--surface), transparent); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; }
+    .project p { color: var(--muted); max-width: 720px; margin: 12px 0 32px; }
+    .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; list-style: none; counter-reset: step; }
+    .pipeline li {
+      position: relative; counter-increment: step;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+      padding: 16px; font-size: 14px;
+    }
+    .pipeline li::before { content: "0" counter(step); display: block; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+    .pipeline li strong { display: block; margin-bottom: 4px; }
+    .pipeline li span { color: var(--muted); font-size: 13px; }
+
+    /* Education & languages */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .edu h3 { font-size: 17px; font-family: "Space Grotesk", sans-serif; }
+    .edu p { color: var(--muted); font-size: 14px; }
+    .edu + .edu { margin-top: 18px; }
+    .lang { display: grid; gap: 16px; }
+    .lang-row div { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+    .lang-row div span { color: var(--muted); }
+    .bar { height: 6px; border-radius: 3px; background: var(--line); }
+    .bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 12px; }
+    .contact p { color: var(--muted); margin-bottom: 28px; }
+    .contact .actions { justify-content: center; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero .container, .about, .two { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .pipeline { grid-template-columns: 1fr 1fr; }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 600px) {
+      .nav ul { display: none; }
+      .grid, .pipeline { grid-template-columns: 1fr; }
+      .hero { padding: 64px 0 56px; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <a href="#top" class="logo">charalampos<span>.dev</span></a>
+      <div class="nav-right">
+      <ul>
+        <li><a data-i18n="nav_about" href="#about">About</a></li>
+        <li><a data-i18n="nav_skills" href="#skills">Skills</a></li>
+        <li><a data-i18n="nav_exp" href="#experience">Experience</a></li>
+        <li><a data-i18n="nav_contact" href="#contact">Contact</a></li>
+      </ul>
+      <button type="button" class="lang-btn" id="langBtn" aria-label="Byt språk till svenska">EN / <b>SV</b></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div>
+        <p class="eyebrow">$ whoami</p>
+        <h1 data-i18n="h1">Charalampos Moutsios.<br>I build <em>reliable</em> infrastructure.</h1>
+        <p class="lead" data-i18n="lead">DevOps Engineer in Stockholm working with CI/CD, automation and virtualization — turning servers and pipelines into systems that are secure, repeatable and easy to maintain.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:creativegreece@hotmail.com" data-i18n="cta">Get in touch</a>
+          <a class="btn" href="https://www.linkedin.com/in/charalampos-moutsios-09803a274/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Terminal summary">
+        <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="terminal-body">
+          <div><span class="p">$</span> ansible-playbook provision.yml</div>
+          <div class="ok">✔ esxi-hosts configured</div>
+          <div class="ok">✔ vms patched &amp; certified</div>
+          <div><span class="p">$</span> jenkins build --pipeline infra</div>
+          <div class="ok">✔ pipeline passed</div>
+          <div class="dim"># ready for production</div>
+        </div>
+        <div class="photo-row">
+          <img src="photo.jpg" alt="Portrait of Charalampos Moutsios" data-i18n-alt="alt">
+          <div>
+            <strong data-i18n="role">DevOps Engineer</strong>
+            <small data-i18n="open">Stockholm, Sweden · Open to opportunities</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono" data-i18n="l1">01 / about</span>
+        <h2 data-i18n="h2_1">From hospitality floors to server racks</h2>
+      </div>
+      <div class="about">
+        <div>
+          <p data-i18n="p1">I'm a DevOps Engineer trained at <strong>Nackademin</strong> in Stockholm, with hands-on experience at <strong>Giesecke+Devrient Mobile Security</strong>, where I helped deploy and automate a new generation of server infrastructure.</p>
+          <p data-i18n="p2">Before tech, I spent <strong>more than ten years leading teams</strong> in hotels and restaurants in Greece. That taught me to stay calm under pressure, communicate clearly and take ownership — skills I now bring to every deployment and incident.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b data-i18n="f1b">10+ years</b><span data-i18n="f1">Team leadership in high-pressure operations</span></div>
+          <div class="fact"><b>Gen9/10 → Gen11</b><span data-i18n="f2">Server infrastructure migration delivered</span></div>
+          <div class="fact"><b data-i18n="f3b">3 languages</b><span data-i18n="f3">Greek · English · Swedish</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono" data-i18n="l2">02 / skills</span>
+        <h2 data-i18n="h2_2">What I work with</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+          <h3 data-i18n="c1">CI/CD &amp; Automation</h3>
+          <ul class="tags"><li>Jenkins</li><li>Ansible</li><li>Bitbucket</li><li>Git</li><li>IaC</li></ul>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
+          <h3 data-i18n="c2">Infrastructure</h3>
+          <ul class="tags"><li>VMware ESXi</li><li>HPE iLO</li><li>RAID</li><li data-i18n="t1">VM provisioning</li><li data-i18n="t2">Patching</li></ul>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          <h3 data-i18n="c3">Monitoring &amp; Docs</h3>
+          <ul class="tags"><li>Grafana</li><li>NetBox</li><li>Confluence</li></ul>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 data-i18n="c4">Cloud &amp; Security</h3>
+          <ul class="tags"><li data-i18n="t3">Azure (basic)</li><li data-i18n="t4">Networking</li><li>SSL/TLS</li></ul>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+          <h3 data-i18n="c5">Scripting</h3>
+          <ul class="tags"><li>Bash</li><li data-i18n="t5">Python (basic)</li><li>VS Code</li></ul>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.2 1-4 3-4.5 2 .5 3 2.3 3 4.5"/></svg>
+          <h3 data-i18n="c6">Ways of working</h3>
+          <ul class="tags"><li>Agile</li><li>Jira</li><li data-i18n="t6">Leadership</li><li data-i18n="t7">Ownership</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono" data-i18n="l3">03 / experience</span>
+        <h2 data-i18n="h2_3">Where I've worked</h2>
+      </div>
+      <div class="timeline">
+        <article class="job">
+          <div class="when" data-i18n="d1">Dec 2023 — Apr 2024</div>
+          <div>
+            <h3 data-i18n="j1">DevOps Engineer Intern</h3>
+            <p class="org">Giesecke+Devrient Mobile Security</p>
+            <ul>
+              <li data-i18n="b1">Installed and configured new HPE Gen11 servers to upgrade the company's infrastructure.</li>
+              <li data-i18n="b2">Set up VMware ESXi hosts end-to-end: RAID, iLO, networking and hardware.</li>
+              <li data-i18n="b3">Provisioned and secured virtual machines with patches, updates and SSL certificates.</li>
+              <li data-i18n="b4">Maintained and improved CI/CD pipelines in Jenkins; automated configuration with Ansible.</li>
+              <li data-i18n="b5">Documented infrastructure in NetBox, monitored with Grafana, worked Agile in Jira &amp; Confluence.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when" data-i18n="d2">10+ years</div>
+          <div>
+            <h3 data-i18n="j2">Hospitality Management</h3>
+            <p class="org" data-i18n="j2o">Hotels &amp; restaurants, Greece</p>
+            <ul>
+              <li data-i18n="b6">Led teams and managed daily operations in fast-paced, high-pressure environments.</li>
+              <li data-i18n="b7">Ensured service quality and customer satisfaction through clear coordination.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="container">
+      <div class="project">
+        <span class="mono" style="color: var(--accent); font-size: 14px;" data-i18n="l4">04 / featured project</span>
+        <h2 data-i18n="h2_4">Legacy-to-Gen11 Server Migration</h2>
+        <p data-i18n="pp">Replaced legacy Gen9/Gen10 systems with new Gen11 hardware at Giesecke+Devrient, enabling a seamless migration with improved performance and reliability.</p>
+        <ol class="pipeline">
+          <li data-i18n="s1"><strong>Rack &amp; cable</strong><span>New Gen11 hardware</span></li>
+          <li data-i18n="s2"><strong>Configure</strong><span>RAID, iLO, network</span></li>
+          <li data-i18n="s3"><strong>Virtualize</strong><span>VMware ESXi hosts</span></li>
+          <li data-i18n="s4"><strong>Secure</strong><span>Patches &amp; SSL certs</span></li>
+          <li data-i18n="s5"><strong>Automate</strong><span>Jenkins + Ansible</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono" data-i18n="l5">05 / background</span>
+        <h2 data-i18n="h2_5">Education &amp; languages</h2>
+      </div>
+      <div class="two">
+        <div class="card">
+          <div class="edu">
+            <h3 data-i18n="e1">DevOps Engineer — Higher Vocational Education</h3>
+            <p>Nackademin, Stockholm · 2022 – 2024</p>
+          </div>
+          <div class="edu">
+            <h3 data-i18n="e2">Hotel, Motel &amp; Restaurant Management</h3>
+            <p data-i18n="e2p">I.E.K. Piraeus, Athens · 2012 – 2014</p>
+          </div>
+        </div>
+        <div class="card lang">
+          <div class="lang-row"><div data-i18n="g1">Greek <span>Native</span></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="lang-row"><div data-i18n="g2">English <span>Fluent</span></div><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="lang-row"><div data-i18n="g3">Swedish <span>Intermediate</span></div><div class="bar"><i style="width:58%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <span class="mono" style="color: var(--accent); font-size: 14px;" data-i18n="l6">06 / contact</span>
+      <h2 data-i18n="h2_6">Let's build something reliable.</h2>
+      <p data-i18n="cp">Open to DevOps and infrastructure roles in Stockholm.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:creativegreece@hotmail.com">creativegreece@hotmail.com</a>
+        <a class="btn" href="tel:+46760663633">+46 76 066 36 33</a>
+        <a class="btn" href="https://www.linkedin.com/in/charalampos-moutsios-09803a274/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" data-i18n="foot">© 2026 Charalampos Moutsios · Built with HTML &amp; CSS</div>
+  </footer>
+
+  <script>
+    // Swedish translations. English is read from the page itself.
+    const sv = {
+      title: "Charalampos Moutsios — DevOps-ingenjör",
+      alt: "Porträtt av Charalampos Moutsios",
+      nav_about: "Om mig", nav_skills: "Kompetenser", nav_exp: "Erfarenhet", nav_contact: "Kontakt",
+      h1: "Charalampos Moutsios.<br>Jag bygger <em>pålitlig</em> infrastruktur.",
+      lead: "DevOps-ingenjör i Stockholm som arbetar med CI/CD, automatisering och virtualisering – och gör servrar och pipelines till system som är säkra, repeterbara och lätta att underhålla.",
+      cta: "Kontakta mig",
+      role: "DevOps-ingenjör",
+      open: "Stockholm, Sverige · Öppen för nya möjligheter",
+      l1: "01 / om mig",
+      h2_1: "Från hotell och restauranger till serverrack",
+      p1: "Jag är DevOps-ingenjör, utbildad vid <strong>Nackademin</strong> i Stockholm, med praktisk erfarenhet från <strong>Giesecke+Devrient Mobile Security</strong>, där jag var med och driftsatte och automatiserade en ny generation serverinfrastruktur.",
+      p2: "Innan jag gick över till IT hade jag <strong>mer än tio års erfarenhet av att leda team</strong> på hotell och restauranger i Grekland. Det lärde mig att behålla lugnet under press, kommunicera tydligt och ta ansvar – förmågor jag nu tar med mig till varje driftsättning och incident.",
+      f1b: "10+ år", f1: "Teamledning i krävande verksamheter med högt tempo",
+      f2: "Genomförd migrering av serverinfrastruktur",
+      f3b: "3 språk", f3: "Grekiska · Engelska · Svenska",
+      l2: "02 / kompetenser", h2_2: "Det här arbetar jag med",
+      c1: "CI/CD och automatisering", c2: "Infrastruktur", c3: "Övervakning och dokumentation",
+      c4: "Moln och säkerhet", c5: "Skriptning", c6: "Arbetssätt",
+      t1: "VM-provisionering", t2: "Patchning", t3: "Azure (grundläggande)", t4: "Nätverk",
+      t5: "Python (grundläggande)", t6: "Ledarskap", t7: "Ansvarstagande",
+      l3: "03 / erfarenhet", h2_3: "Var jag har arbetat",
+      d1: "dec 2023 — apr 2024", d2: "10+ år",
+      j1: "DevOps-ingenjör (praktik)",
+      b1: "Installerade och konfigurerade nya HPE Gen11-servrar för att uppgradera företagets infrastruktur.",
+      b2: "Satte upp VMware ESXi-värdar från grunden: RAID, iLO, nätverk och hårdvara.",
+      b3: "Provisionerade och säkrade virtuella maskiner med patchar, uppdateringar och SSL-certifikat.",
+      b4: "Underhöll och förbättrade CI/CD-pipelines i Jenkins samt automatiserade konfiguration med Ansible.",
+      b5: "Dokumenterade infrastrukturen i NetBox, övervakade med Grafana och arbetade agilt i Jira och Confluence.",
+      j2: "Ledning inom hotell och restaurang", j2o: "Hotell och restauranger, Grekland",
+      b6: "Ledde team och ansvarade för den dagliga driften i miljöer med högt tempo och hög press.",
+      b7: "Säkerställde servicekvalitet och kundnöjdhet genom tydlig samordning.",
+      l4: "04 / utvalt projekt",
+      h2_4: "Migrering från äldre servrar till Gen11",
+      pp: "Ersatte äldre Gen9/Gen10-system med ny Gen11-hårdvara hos Giesecke+Devrient, vilket möjliggjorde en smidig migrering med bättre prestanda och tillförlitlighet.",
+      s1: "<strong>Montering och kablage</strong><span>Ny Gen11-hårdvara</span>",
+      s2: "<strong>Konfiguration</strong><span>RAID, iLO, nätverk</span>",
+      s3: "<strong>Virtualisering</strong><span>VMware ESXi-värdar</span>",
+      s4: "<strong>Säkerhet</strong><span>Patchar och SSL-certifikat</span>",
+      s5: "<strong>Automatisering</strong><span>Jenkins + Ansible</span>",
+      l5: "05 / bakgrund", h2_5: "Utbildning och språk",
+      e1: "DevOps-ingenjör — yrkeshögskoleutbildning",
+      e2: "Hotell-, motell- och restaurangledning", e2p: "I.E.K. Piraeus, Aten · 2012 – 2014",
+      g1: "Grekiska <span>Modersmål</span>", g2: "Engelska <span>Flytande</span>", g3: "Svenska <span>Medelnivå</span>",
+      l6: "06 / kontakt", h2_6: "Låt oss bygga något pålitligt.",
+      cp: "Öppen för roller inom DevOps och infrastruktur i Stockholm.",
+      foot: "© 2026 Charalampos Moutsios · Byggd med HTML och CSS"
+    };
+
+    const nodes = document.querySelectorAll("[data-i18n]");
+    const img = document.querySelector("[data-i18n-alt]");
+    const btn = document.getElementById("langBtn");
+    const en = { title: document.title, alt: img.alt };
+    nodes.forEach(el => { en[el.dataset.i18n] = el.innerHTML; });
+
+    function setLang(lang) {
+      const dict = lang === "sv" ? sv : en;
+      nodes.forEach(el => { el.innerHTML = dict[el.dataset.i18n]; });
+      document.title = dict.title;
+      img.alt = dict.alt;
+      document.documentElement.lang = lang;
+      btn.innerHTML = lang === "sv" ? "<b>EN</b> / SV" : "EN / <b>SV</b>";
+      btn.setAttribute("aria-label", lang === "sv" ? "Switch language to English" : "Byt språk till svenska");
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+    }
+
+    btn.addEventListener("click", () => {
+      setLang(document.documentElement.lang === "sv" ? "en" : "sv");
+    });
+
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    if (saved === "sv") setLang("sv");
+  </script>
+</body>
+</html>
